@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeeps Community</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #08090d;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    height: 65px;
+    background: #11131a;
+    border-bottom: 1px solid #292c36;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ff663b;
+}
+
+.post-button {
+    background: #ff663b;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.post-button:hover {
+    background: #e9522c;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.welcome {
+    background: #151822;
+    border: 1px solid #292d3a;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+.welcome p {
+    color: #a4a8b5;
+    margin: 0;
+}
+
+.section-title {
+    color: #999eac;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 25px 0 12px;
+}
+
+.category {
+    background: #151822;
+    border: 1px solid #292d3a;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: .15s;
+}
+
+.category:hover {
+    background: #202431;
+    border-color: #ff663b;
+}
+
+.category-name {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.check {
+    color: #48d68a;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.beta {
+    color: #eab85b;
+    font-size: 11px;
+    font-weight: bold;
+    background: #352b19;
+    padding: 6px 9px;
+    border-radius: 5px;
+}
+
+#postsPage {
+    display: none;
+}
+
+.back {
+    background: #252936;
+    color: white;
+    border: 1px solid #393e4c;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.back:hover {
+    background: #343a49;
+}
+
+.posts-heading {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.post {
+    background: #151822;
+    border: 1px solid #292d3a;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 17px;
+}
+
+.post-meta {
+    color: #8e94a4;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.post h2 {
+    font-size: 21px;
+    margin: 0 0 13px;
+}
+
+.post p {
+    color: #c4c7d0;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.post-footer {
+    margin-top: 20px;
+    border-top: 1px solid #292d3a;
+    padding-top: 13px;
+    color: #858b9a;
+    font-size: 12px;
+}
+
+/* MODALS */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 480px;
+    background: #171a24;
+    border: 1px solid #353a48;
+    border-radius: 12px;
+    padding: 25px;
+    position: relative;
+}
+
+.modal h2 {
+    margin: 0 0 20px;
+}
+
+.close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+    border: none;
+    color: white;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+input, textarea {
+    width: 100%;
+    background: #0c0e14;
+    border: 1px solid #353a48;
+    border-radius: 7px;
+    color: white;
+    padding: 13px;
+    margin-bottom: 13px;
+    font-family: Arial;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff663b;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit {
+    width: 100%;
+    background: #ff663b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.warning {
+    text-align: center;
+}
+
+.warning h2 {
+    color: #ffbd52;
+}
+
+.warning p {
+    color: #c1c4ce;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.ok {
+    width: 100%;
+    padding: 12px;
+    background: #ff663b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 14px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .post {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">YEEPS<span> COMMUNITY</span></div>
+    <button class="post-button" onclick="openPost()">+ POST</button>
+</header>
+
+<div class="container" id="homePage">
+
+    <div class="welcome">
+        <h1>Community Hub</h1>
+        <p>Share news, updates and discoveries with the Yeeps community.</p>
+    </div>
+
+    <div class="section-title">CATEGORIES</div>
+
+    <div class="category" onclick="openPosts()">
+        <div class="category-name">YEEPS 2026 UPDATED</div>
+        <div class="check">✓</div>
+    </div>
+
+    <div class="category" onclick="showWarning()">
+        <div class="category-name">YEEPS 20021 UPDATED</div>
+        <div class="beta">BETA ACCESS</div>
+    </div>
+
+</div>
+
+<!-- POSTS PAGE -->
+
+<div class="container" id="postsPage">
+
+    <button class="back" onclick="goBack()">← BACK</button>
+
+    <div class="posts-heading">YEEPS 2026 UPDATED</div>
+
+    <div class="post">
+        <div class="post-meta">Posted by Community Member · YEEPS 2026</div>
+
+        <h2>YEEPS CHRISTMAS UPDATE IS INSANE!</h2>
+
+        <p>
+            The new YEEPS update is so peak! You can buy limited cosmetics,
+            items, etc. You can also play the new game mode called
+            RedRider Games, and you can even pick a team!
+        </p>
+
+        <div class="post-footer">YEEPS COMMUNITY</div>
+    </div>
+
+    <div class="post">
+        <div class="post-meta">Posted by Community Member · YEEPS 2026</div>
+
+        <h2>YEEPS - CHRISTMAS-THEMED GRAPPLING ARROW</h2>
+
+        <p>
+            The Christmas-themed grappling arrow is an item that you can get
+            from the Secret Shop during Christmas time. It has a custom
+            zipline called the Christmas Light Zipline, and there is also
+            a custom sound effect when you throw it!
+        </p>
+
+        <div class="post-footer">YEEPS COMMUNITY</div>
+    </div>
+
+</div>
+
+<!-- CREATE POST MODAL -->
+
+<div class="overlay" id="postModal">
+    <div class="modal">
+        <button class="close" onclick="closePost()">×</button>
+
+        <h2>Create a Post</h2>
+
+        <input type="text" placeholder="Post title...">
+
+        <textarea placeholder="Write something..."></textarea>
+
+        <button class="submit">POST</button>
+    </div>
+</div>
+
+<!-- BETA WARNING -->
+
+<div class="overlay" id="warningModal">
+    <div class="modal warning">
+
+        <button class="close" onclick="closeWarning()">×</button>
+
+        <h2>WARNING!</h2>
+
+        <p>
+            YOU NEED TO BE A BETA REVIEWER TO REVIEW THIS CATEGORY.
+        </p>
+
+        <button class="ok" onclick="closeWarning()">OK</button>
+
+    </div>
+</div>
+
+<script>
+
+function openPost() {
+    document.getElementById("postModal").style.display = "flex";
+}
+
+function closePost() {
+    document.getElementById("postModal").style.display = "none";
+}
+
+function openPosts() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("postsPage").style.display = "block";
+    window.scrollTo(0,0);
+}
+
+function goBack() {
+    document.getElementById("postsPage").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+    window.scrollTo(0,0);
+}
+
+function showWarning() {
+    document.getElementById("warningModal").style.display = "flex";
+}
+
+function closeWarning() {
+    document.getElementById("warningModal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
